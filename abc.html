@@ -340,27 +340,8 @@ const STORAGE_KEY = 'xmas_story_found_v5';
 let foundOrnaments = [false, false, false, false];
 let treeBrightness = 0;
 
-function saveProgress() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(foundOrnaments)); } catch (e) {}
-}
-function loadProgress() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr) && arr.length === 4) {
-                foundOrnaments = arr.map(Boolean);
-                for (let i = 0; i < 4; i++) {
-                    if (foundOrnaments[i]) {
-                        const dot = document.getElementById('pdot' + i);
-                        if (dot) dot.classList.add('found');
-                    }
-                }
-                treeBrightness = foundOrnaments.filter(Boolean).length / 4;
-            }
-        }
-    } catch (e) {}
-}
+function saveProgress() {}
+function loadProgress() {}
 
 /* ============================================================================
  * NHẠC
